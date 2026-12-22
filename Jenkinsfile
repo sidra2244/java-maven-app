@@ -12,4 +12,15 @@ pipeline {
       steps { echo 'deploying the application...' }
     }
   }
+  post {
+    always {
+      echo 'Pipeline finished'
+    }
+    success {
+      echo 'Pipeline succeeded'
+    }
+    failure {
+      echo 'Pipeline failed'
+    }
+  }
 }
