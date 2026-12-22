@@ -3,8 +3,9 @@ pipeline {
   agent any
 
   environment {
-    NEW_VERSION = '1.3.0'
-  }
+  NEW_VERSION = '1.3.0'
+  Dockerhub_Credentials = credentials('Dockerhub-Credentials-Demo')
+}
 
   stages {
     stage('Build') {
