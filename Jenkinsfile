@@ -9,10 +9,12 @@ pipeline {
 
   stages {
     stage('Build') {
-      steps {
-        echo 'building the application...'
-        echo "version: ${NEW_VERSION}"
-      }
+     steps {
+  echo 'building the application...'
+  echo "version: ${NEW_VERSION}"
+  echo "Docker Hub credentials ${Dockerhub_Credentials_USR}"
+  echo "Docker Hub credentials ${Dockerhub_Credentials_PSW}"
+}
     }
 
     stage('Test') {
