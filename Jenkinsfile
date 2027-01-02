@@ -37,7 +37,7 @@ pipeline {
         stage("build image") {
             steps {
                 script {
-                     buildImage 'java-maven-app:4.0'
+                     buildImage 'java-maven-app:5.0'
                 }
             }
         }
@@ -45,7 +45,8 @@ pipeline {
         stage("deploy") {
             steps {
                 script {
-                    gv.deployApp()
+                    dockerLogin()
+                   dockerPush 'java-maven-app:5.0'
                 }
             }
         }
