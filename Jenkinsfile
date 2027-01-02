@@ -37,7 +37,7 @@ pipeline {
         stage("build image") {
             steps {
                 script {
-                     buildImage()
+                     buildImage 'java-maven-app:4.0'
                 }
             }
         }
