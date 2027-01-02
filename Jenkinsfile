@@ -1,5 +1,10 @@
 #!/usr/bin/env groovy
-@Library('jenkins-shared-library')
+library identifier: 'jenkins-shared-library@main', retriever: modernSCM(
+    [$class: 'GitSCMSource',
+        remote: 'https://github.com/sidra2244/jenkins-shared-library.git'
+    ]
+)
+
 def gv
 
 pipeline {
